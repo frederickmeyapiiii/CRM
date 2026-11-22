@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Interaction{% endblock %}
+
+{% block body %}
+    <h1>Interaction</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ interaction.id }}</td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>{{ interaction.type }}</td>
+            </tr>
+            <tr>
+                <th>Subject</th>
+                <td>{{ interaction.subject }}</td>
+            </tr>
+            <tr>
+                <th>Content</th>
+                <td>{{ interaction.content }}</td>
+            </tr>
+            <tr>
+                <th>InteractionDate</th>
+                <td>{{ interaction.interactionDate ? interaction.interactionDate|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_interaction_index') }}">back to list</a>
+
+    <a href="{{ path('app_interaction_edit', {'id': interaction.id}) }}">edit</a>
+
+    {{ include('interaction/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Interaction index{% endblock %}
+
+{% block body %}
+    <h1>Interaction index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Type</th>
+                <th>Subject</th>
+                <th>Content</th>
+                <th>InteractionDate</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for interaction in interactions %}
+            <tr>
+                <td>{{ interaction.id }}</td>
+                <td>{{ interaction.type }}</td>
+                <td>{{ interaction.subject }}</td>
+                <td>{{ interaction.content }}</td>
+                <td>{{ interaction.interactionDate ? interaction.interactionDate|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_interaction_show', {'id': interaction.id}) }}">show</a>
+                    <a href="{{ path('app_interaction_edit', {'id': interaction.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_interaction_new') }}">Create new</a>
+{% endblock %}
