@@ -18,6 +18,16 @@
         {% endif %}
     </head>
     <body>
+        {% if app.user %}
+            <nav style="background: #222; padding: 12px; margin-bottom: 20px;">
+                <a href="{{ path('app_company_index') }}" style="color: white; margin-right: 15px;">Entreprises</a>
+                <a href="{{ path('app_client_index') }}" style="color: white; margin-right: 15px;">Clients</a>
+                <a href="{{ path('app_projet_index') }}" style="color: white; margin-right: 15px;">Projets</a>
+                <a href="{{ path('app_interaction_index') }}" style="color: white; margin-right: 15px;">Interactions</a>
+                <span style="color: #aaa; margin-left: 20px;">{{ app.user.email }}</span>
+                <a href="{{ path('app_logout') }}" style="color: #ff6b6b; margin-left: 15px;">Déconnexion</a>
+            </nav>
+        {% endif %}
         {% block body %}{% endblock %}
     </body>
 </html>
