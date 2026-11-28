@@ -36,6 +36,9 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/register, roles: PUBLIC_ACCESS }
+        - { path: ^/$, roles: ROLE_USER }
         - { path: ^/client, roles: ROLE_USER }
         - { path: ^/company, roles: ROLE_USER }
         - { path: ^/projet, roles: ROLE_USER }

@@ -1,20 +1,63 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello HomeController!{% endblock %}
+{% block title %}Tableau de bord - CRM{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+<div style="max-width: 900px; margin: 0 auto; padding: 20px; font-family: sans-serif;">
+    <h1>Tableau de bord CRM</h1>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 25px 0;">
+        <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; text-align: center;">
+            <h2 style="margin: 0; font-size: 2rem;">{{ companies_count }}</h2>
+            <p style="margin: 5px 0 10px; color: #555;">Entreprises</p>
+            <a href="{{ path('app_company_index') }}">Voir</a>
+        </div>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/frede/CRM/src/Controller/HomeController.php</code></li>
-        <li>Your template at <code>C:/Users/frede/CRM/templates/home/index.html.twig</code></li>
-    </ul>
+        <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; text-align: center;">
+            <h2 style="margin: 0; font-size: 2rem;">{{ clients_count }}</h2>
+            <p style="margin: 5px 0 10px; color: #555;">Clients</p>
+            <a href="{{ path('app_client_index') }}">Voir</a>
+        </div>
+
+        <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; text-align: center;">
+            <h2 style="margin: 0; font-size: 2rem;">{{ projets_count }}</h2>
+            <p style="margin: 5px 0 10px; color: #555;">Projets</p>
+            <a href="{{ path('app_projet_index') }}">Voir</a>
+        </div>
+
+        <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; text-align: center;">
+            <h2 style="margin: 0; font-size: 2rem;">{{ interactions_count }}</h2>
+            <p style="margin: 5px 0 10px; color: #555;">Interactions</p>
+            <a href="{{ path('app_interaction_index') }}">Voir</a>
+        </div>
+    </div>
+
+    <h2>Dernières interactions</h2>
+    {% if recent_interactions is empty %}
+        <p style="color: #666;">Aucune interaction enregistrée pour le moment.</p>
+    {% else %}
+        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+            <thead>
+                <tr style="border-bottom: 2px solid #ddd; text-align: left;">
+                    <th style="padding: 8px;">ID</th>
+                    <th style="padding: 8px;">Type</th>
+                    <th style="padding: 8px;">Notes</th>
+                    <th style="padding: 8px;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for interaction in recent_interactions %}
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 8px;">{{ interaction.id }}</td>
+                        <td style="padding: 8px;">{{ interaction.type ?? '-' }}</td>
+                        <td style="padding: 8px;">{{ interaction.notes ?? '-' }}</td>
+                        <td style="padding: 8px;">
+                            <a href="{{ path('app_interaction_show', {'id': interaction.id}) }}">Détails</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
 </div>
 {% endblock %}
