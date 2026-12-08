@@ -27,22 +27,22 @@ class Company
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $city = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $department = null;
+
     /**
      * @var Collection<int, Client>
      */
     #[ORM\OneToMany(targetEntity: Client::class, mappedBy: 'company')]
     private Collection $contact;
 
-    /**
-     * @var Collection<int, Projet>
-     */
-    #[ORM\OneToMany(targetEntity: Projet::class, mappedBy: 'company')]
-    private Collection $projet;
-
     public function __construct()
     {
+        $this->createdAt = new \DateTimeImmutable();
         $this->contact = new ArrayCollection();
-        $this->projet = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -98,6 +98,30 @@ class Company
         return $this;
     }
 
+    public function getCity(): ?string
+    {
+        return $this->city;
+    }
+
+    public function setCity(?string $city): static
+    {
+        $this->city = $city;
+
+        return $this;
+    }
+
+    public function getDepartment(): ?string
+    {
+        return $this->department;
+    }
+
+    public function setDepartment(?string $department): static
+    {
+        $this->department = $department;
+
+        return $this;
+    }
+
     /**
      * @return Collection<int, Client>
      */
@@ -119,39 +143,8 @@ class Company
     public function removeContact(Client $contact): static
     {
         if ($this->contact->removeElement($contact)) {
-            // set the owning side to null (unless already changed)
             if ($contact->getCompany() === $this) {
                 $contact->setCompany(null);
-            }
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Projet>
-     */
-    public function getProjet(): Collection
-    {
-        return $this->projet;
-    }
-
-    public function addProjet(Projet $projet): static
-    {
-        if (!$this->projet->contains($projet)) {
-            $this->projet->add($projet);
-            $projet->setCompany($this);
-        }
-
-        return $this;
-    }
-
-    public function removeProjet(Projet $projet): static
-    {
-        if ($this->projet->removeElement($projet)) {
-            // set the owning side to null (unless already changed)
-            if ($projet->getCompany() === $this) {
-                $projet->setCompany(null);
             }
         }
 

@@ -34,21 +34,22 @@ class Client
     private ?Company $company = null;
 
     /**
-     * @var Collection<int, Projet>
+     * @var Collection<int, Note>
      */
-    #[ORM\OneToMany(targetEntity: Projet::class, mappedBy: 'client')]
-    private Collection $projet;
+    #[ORM\OneToMany(targetEntity: Note::class, mappedBy: 'client', orphanRemoval: true)]
+    private Collection $notes;
 
     /**
-     * @var Collection<int, Interaction>
+     * @var Collection<int, Task>
      */
-    #[ORM\OneToMany(targetEntity: Interaction::class, mappedBy: 'client')]
-    private Collection $interaction;
+    #[ORM\OneToMany(targetEntity: Task::class, mappedBy: 'client', orphanRemoval: true)]
+    private Collection $tasks;
 
     public function __construct()
     {
-        $this->projet = new ArrayCollection();
-        $this->interaction = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
+        $this->notes = new ArrayCollection();
+        $this->tasks = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -129,29 +130,28 @@ class Client
     }
 
     /**
-     * @return Collection<int, Projet>
+     * @return Collection<int, Note>
      */
-    public function getProjet(): Collection
+    public function getNotes(): Collection
     {
-        return $this->projet;
+        return $this->notes;
     }
 
-    public function addProjet(Projet $projet): static
+    public function addNote(Note $note): static
     {
-        if (!$this->projet->contains($projet)) {
-            $this->projet->add($projet);
-            $projet->setClient($this);
+        if (!$this->notes->contains($note)) {
+            $this->notes->add($note);
+            $note->setClient($this);
         }
 
         return $this;
     }
 
-    public function removeProjet(Projet $projet): static
+    public function removeNote(Note $note): static
     {
-        if ($this->projet->removeElement($projet)) {
-            // set the owning side to null (unless already changed)
-            if ($projet->getClient() === $this) {
-                $projet->setClient(null);
+        if ($this->notes->removeElement($note)) {
+            if ($note->getClient() === $this) {
+                $note->setClient(null);
             }
         }
 
@@ -159,29 +159,28 @@ class Client
     }
 
     /**
-     * @return Collection<int, Interaction>
+     * @return Collection<int, Task>
      */
-    public function getInteraction(): Collection
+    public function getTasks(): Collection
     {
-        return $this->interaction;
+        return $this->tasks;
     }
 
-    public function addInteraction(Interaction $interaction): static
+    public function addTask(Task $task): static
     {
-        if (!$this->interaction->contains($interaction)) {
-            $this->interaction->add($interaction);
-            $interaction->setClient($this);
+        if (!$this->tasks->contains($task)) {
+            $this->tasks->add($task);
+            $task->setClient($this);
         }
 
         return $this;
     }
 
-    public function removeInteraction(Interaction $interaction): static
+    public function removeTask(Task $task): static
     {
-        if ($this->interaction->removeElement($interaction)) {
-            // set the owning side to null (unless already changed)
-            if ($interaction->getClient() === $this) {
-                $interaction->setClient(null);
+        if ($this->tasks->removeElement($task)) {
+            if ($task->getClient() === $this) {
+                $task->setClient(null);
             }
         }
 
